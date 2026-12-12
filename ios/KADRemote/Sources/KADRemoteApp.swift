@@ -29,7 +29,7 @@ struct KADRemoteApp: App {
             .preferredColorScheme(.dark)
             .alert(item: $store.latestExePopupAlert) { alert in
                 Alert(
-                    title: Text("⚠️ Mất file Kad.exe — \(alert.serverName)"),
+                    title: Text("⚠️ Mất file ServerAgent.exe — \(alert.serverName)"),
                     message: Text(alert.message),
                     primaryButton: .default(Text("Đã hiểu")) {
                         store.acknowledgeExePopup(for: alert.id)

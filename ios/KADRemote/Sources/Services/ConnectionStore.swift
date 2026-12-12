@@ -209,7 +209,7 @@ final class ConnectionStore: ObservableObject {
                 return
             }
             let fallbackId = UUID()
-            let msg = message ?? "CẢNH BÁO: File Kad.exe trên máy \(deviceName) đã bị mất hoặc bị Windows xóa!"
+            let msg = message ?? "CẢNH BÁO: File ServerAgent.exe trên máy \(deviceName) đã bị mất hoặc bị Windows xóa!"
             let alert = ExeMissingAlert(
                 id: fallbackId,
                 machineId: machineId,
@@ -238,7 +238,7 @@ final class ConnectionStore: ObservableObject {
         if exeMissing {
             let msg = (message?.isEmpty == false)
                 ? message!
-                : "CẢNH BÁO: File Kad.exe trên máy \(serverName) đã bị mất hoặc bị Windows xóa!"
+                : "CẢNH BÁO: File ServerAgent.exe trên máy \(serverName) đã bị mất hoặc bị Windows xóa!"
             let wasAlreadyAlerted = exeMissingAlerts[pcId] != nil
             var changed = false
 
@@ -350,7 +350,7 @@ final class ConnectionStore: ObservableObject {
                 machineId: pc.machineId,
                 serverName: pc.name,
                 exeMissing: true,
-                message: "CẢNH BÁO: Máy chủ \(deviceName) vẫn đang bật trên mạng nhưng tiến trình Kad.exe đã biến mất (file Kad.exe có thể đã bị mất hoặc bị Windows xóa)!"
+                message: "CẢNH BÁO: Máy chủ \(deviceName) vẫn đang bật trên mạng nhưng tiến trình ServerAgent.exe đã biến mất (file ServerAgent.exe có thể đã bị mất hoặc bị Windows xóa)!"
             )
         }
     }
@@ -592,7 +592,7 @@ final class ConnectionStore: ObservableObject {
         } else if !savedPCs.isEmpty {
             discoveryStatus = nil
         } else {
-            discoveryStatus = "Chưa thấy Server nào. Hãy chạy Kad.exe trên Windows."
+            discoveryStatus = "Chưa thấy Server nào. Hãy chạy ServerAgent.exe trên Windows."
         }
     }
 
@@ -734,7 +734,7 @@ final class ConnectionStore: ObservableObject {
                             machineId: pc.machineId,
                             serverName: pc.name,
                             exeMissing: true,
-                            message: "CẢNH BÁO: Máy chủ \(pc.name) vẫn đang bật trên mạng nhưng không tìm thấy Kad.exe (file Kad.exe có thể đã bị mất hoặc bị Windows xóa)!"
+                            message: "CẢNH BÁO: Máy chủ \(pc.name) vẫn đang bật trên mạng nhưng không tìm thấy ServerAgent.exe (file ServerAgent.exe có thể đã bị mất hoặc bị Windows xóa)!"
                         )
                     }
                 } else if let pc = savedPCs.first(where: { $0.id == id }),

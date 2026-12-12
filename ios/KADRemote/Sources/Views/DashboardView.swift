@@ -20,7 +20,7 @@ struct DashboardView: View {
                             HStack {
                                 Image(systemName: "exclamationmark.triangle.fill")
                                     .foregroundColor(.red)
-                                Text("Cảnh báo mất file Kad.exe (\(store.exeMissingAlerts.count) Server)")
+                                Text("Cảnh báo mất file ServerAgent.exe (\(store.exeMissingAlerts.count) Server)")
                                     .font(.subheadline.bold())
                                     .foregroundColor(.red)
                                 Spacer()

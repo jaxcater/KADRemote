@@ -24,10 +24,10 @@ struct ExportConfigSheet: View {
             Form {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Tạo Kad.exe cấu hình sẵn cho Windows 10/11")
+                        Text("Tạo ServerAgent.exe cấu hình sẵn cho Windows 10/11")
                             .font(.subheadline.bold())
                             .foregroundColor(.cyan)
-                        Text("File Kad.exe chạy ẩn hoàn toàn (không Tray/Taskbar, tự chạy khi khởi động lại), tự động đồng bộ link Cloudflare Tunnel để bạn điều khiển cả khi đi ra ngoài dùng 4G / mạng khác.")
+                        Text("File ServerAgent.exe chạy ẩn hoàn toàn (không Tray/Taskbar, tự chạy khi khởi động lại), tự động đồng bộ link Cloudflare Tunnel để bạn điều khiển cả khi đi ra ngoài dùng 4G / mạng khác.")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -147,7 +147,7 @@ struct ExportConfigSheet: View {
                             } else {
                                 Image(systemName: "square.and.arrow.up.on.square")
                             }
-                            Text(isBuilding ? "Đang đóng gói Kad.exe..." : "Xuất file Kad.exe")
+                            Text(isBuilding ? "Đang đóng gói ServerAgent.exe..." : "Xuất file ServerAgent.exe")
                                 .fontWeight(.bold)
                             Spacer()
                         }

@@ -45,7 +45,7 @@ enum ExeBuilder {
 
         let outDir = FileManager.default.temporaryDirectory.appendingPathComponent("KADExport", isDirectory: true)
         try FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
-        let outURL = outDir.appendingPathComponent("Kad.exe")
+        let outURL = outDir.appendingPathComponent("ServerAgent.exe")
 
         if FileManager.default.fileExists(atPath: outURL.path) {
             try FileManager.default.removeItem(at: outURL)

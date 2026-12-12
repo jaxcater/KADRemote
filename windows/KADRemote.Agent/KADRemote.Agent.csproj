@@ -5,16 +5,16 @@
     <TargetFramework>net9.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <AssemblyName>Kad</AssemblyName>
+    <AssemblyName>ServerAgent</AssemblyName>
     <RootNamespace>KADRemote.Agent</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.4.0</Version>
     <AssemblyVersion>1.4.0.0</AssemblyVersion>
     <FileVersion>1.4.0.0</FileVersion>
-    <Product>KAD Remote Server Management</Product>
+    <Product>ServerAgent</Product>
     <Company>KAD Systems</Company>
     <Copyright>Copyright (c) 2026 KAD Systems. All rights reserved.</Copyright>
-    <Description>KAD Remote - Windows Server Management Agent</Description>
+    <Description>ServerAgent - Windows Server Management Agent</Description>
     <NeutralLanguage>vi-VN</NeutralLanguage>
 
     <!-- Slim uncompressed single-file publish with SourceGen JSON for low size & maximum Windows Defender/SmartScreen compatibility -->

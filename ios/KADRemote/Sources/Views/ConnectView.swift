@@ -76,7 +76,7 @@ struct ConnectView: View {
                             Image(systemName: "arrow.down.doc.fill")
                                 .font(.title2)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Xuất cấu hình (Tạo Kad.exe)")
+                                Text("Xuất cấu hình (Tạo ServerAgent.exe)")
                                     .font(.headline)
                                 Text("Cài vào nhiều Windows Server — tự kết nối về máy này")
                                     .font(.caption)
@@ -104,7 +104,7 @@ struct ConnectView: View {
                                 Image(systemName: "exclamationmark.triangle.fill")
                                     .foregroundColor(.red)
                                     .font(.title3)
-                                Text("Cảnh báo mất file Kad.exe (\(store.exeMissingAlerts.count) Server)")
+                                Text("Cảnh báo mất file ServerAgent.exe (\(store.exeMissingAlerts.count) Server)")
                                     .font(.headline)
                                     .foregroundColor(.red)
                                 Spacer()
@@ -141,7 +141,7 @@ struct ConnectView: View {
                             Button {
                                 showExportConfig = true
                             } label: {
-                                Label("Xuất lại file Kad.exe để cài lại lên Server", systemImage: "arrow.down.doc.fill")
+                                Label("Xuất lại file ServerAgent.exe để cài lại lên Server", systemImage: "arrow.down.doc.fill")
                                     .font(.caption.bold())
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 8)
@@ -281,7 +281,7 @@ struct ConnectView: View {
                                                         .font(.headline)
                                                         .foregroundColor(.primary)
                                                     if isExeMissing {
-                                                        Text("MẤT KAD.EXE")
+                                                        Text("MẤT SERVERAGENT")
                                                             .font(.system(size: 9, weight: .bold))
                                                             .padding(.horizontal, 5)
                                                             .padding(.vertical, 2)
@@ -307,7 +307,7 @@ struct ConnectView: View {
                                                     }
                                                 }
                                                 if isExeMissing {
-                                                    Text(exeAlert?.message ?? pc.exeStatusMessage ?? live?.exeStatusMessage ?? "File Kad.exe trên máy chủ đã bị mất hoặc bị Windows xóa!")
+                                                    Text(exeAlert?.message ?? pc.exeStatusMessage ?? live?.exeStatusMessage ?? "File ServerAgent.exe trên máy chủ đã bị mất hoặc bị Windows xóa!")
                                                         .font(.caption)
                                                         .foregroundColor(.red)
                                                         .lineLimit(2)

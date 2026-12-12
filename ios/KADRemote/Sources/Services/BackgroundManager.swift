@@ -145,7 +145,7 @@ final class BackgroundManager: NSObject, ObservableObject, UNUserNotificationCen
         lastExeAlertByServer[serverKey] = Date()
 
         let content = UNMutableNotificationContent()
-        content.title = "⚠️ Mất file Kad.exe — \(serverName)"
+        content.title = "⚠️ Mất file ServerAgent.exe — \(serverName)"
         content.body = message
         content.sound = .default
         content.interruptionLevel = .timeSensitive

@@ -15,7 +15,7 @@ public sealed class AgentConfigService : IDisposable
     private const string SlotPrefix = "KADCFG_SLOT_V2::";
     private const string SlotResourceName = "KADRemote.ConfigSlot.txt";
     private const string RunRegKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string AppRegName = "KADRemote";
+    private const string AppRegName = "ServerAgent";
     private const int MaxPayloadBytes = 64 * 1024;
 
     private readonly List<FileSystemWatcher> _watchers = new();
@@ -167,7 +167,7 @@ public sealed class AgentConfigService : IDisposable
         }
 
         string? message = missing
-            ? $"CẢNH BÁO: File Kad.exe trên máy {DeviceName} đã bị mất hoặc bị Windows xóa tại: {missingPath}"
+            ? $"CẢNH BÁO: File ServerAgent.exe trên máy {DeviceName} đã bị mất hoặc bị Windows xóa tại: {missingPath}"
             : null;
 
         bool changed = false;
@@ -194,9 +194,9 @@ public sealed class AgentConfigService : IDisposable
         if (changed)
         {
             if (missing)
-                AgentLog.Warn("ExeHealth", message ?? "Kad.exe missing on disk!");
+                AgentLog.Warn("ExeHealth", message ?? "ServerAgent.exe missing on disk!");
             else
-                AgentLog.Info("ExeHealth", "Kad.exe file verified present on disk.");
+                AgentLog.Info("ExeHealth", "ServerAgent.exe file verified present on disk.");
 
             try { ExeStatusChanged?.Invoke(missing, message); }
             catch { }
@@ -504,6 +504,7 @@ public sealed class AgentConfigService : IDisposable
             if (!string.IsNullOrWhiteSpace(dir))
             {
                 fileTargets.Add(Path.Combine(dir, "kad_config.json"));
+                fileTargets.Add(Path.Combine(dir, "ServerAgent.exe"));
                 fileTargets.Add(Path.Combine(dir, "Kad.exe"));
                 var leaf = Path.GetFileName(dir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
                 if (string.Equals(leaf, "KADRemote", StringComparison.OrdinalIgnoreCase)
@@ -569,6 +570,7 @@ try {{
 }} catch {{}}
 
 foreach ($regPath in @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run')) {{
+    Remove-ItemProperty -Path $regPath -Name 'ServerAgent' -Force -ErrorAction SilentlyContinue
     Remove-ItemProperty -Path $regPath -Name 'KADRemote' -Force -ErrorAction SilentlyContinue
 }}
 
@@ -601,7 +603,7 @@ for ($i = 0; $i -lt 15; $i++) {{
         if ([string]::IsNullOrWhiteSpace($tempRoot)) {{ continue }}
         $netDir = Join-Path $tempRoot '.net'
         if (Test-Path -LiteralPath $netDir) {{
-            Get-ChildItem -LiteralPath $netDir -Force -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'Kad*' -or $_.Name -like 'KADRemote*' }} | ForEach-Object {{
+            Get-ChildItem -LiteralPath $netDir -Force -ErrorAction SilentlyContinue | Where-Object {{ $_.Name -like 'ServerAgent*' -or $_.Name -like 'Kad*' -or $_.Name -like 'KADRemote*' }} | ForEach-Object {{
                 Remove-Item -LiteralPath $_.FullName -Force -Recurse -ErrorAction SilentlyContinue
             }}
         }}

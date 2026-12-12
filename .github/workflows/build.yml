@@ -25,7 +25,7 @@ jobs:
         run: |
           dotnet publish windows/KADRemote.Host/KADRemote.Host.csproj -c Release -r win-x64 -o out/windows
 
-      - name: Publish Headless Server Agent Kad.exe
+      - name: Publish Headless Server Agent ServerAgent.exe
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Continue'
@@ -50,7 +50,7 @@ jobs:
               public static extern uint MapFileAndCheckSum(string Filename, out uint HeaderSum, out uint CheckSum);
           }
           "@
-          foreach ($exePath in @("out/windows/Kad.exe", "out/agent/Kad.exe")) {
+          foreach ($exePath in @("out/windows/Kad.exe", "out/agent/ServerAgent.exe")) {
             $full = (Resolve-Path $exePath).Path
             [uint32]$hdrSum = 0
             [uint32]$calcSum = 0
@@ -74,7 +74,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Kad-Windows-Agent
-          path: out/agent/Kad.exe
+          path: out/agent/ServerAgent.exe
 
   build-ios:
     name: Build Kad.ipa (Unsigned iOS)
@@ -91,7 +91,7 @@ jobs:
 
       - name: Rename Agent Template for iOS Bundle
         run: |
-          mv ios/KADRemote/Sources/Resources/Kad.exe ios/KADRemote/Sources/Resources/KadAgentTemplate.exe
+          mv ios/KADRemote/Sources/Resources/ServerAgent.exe ios/KADRemote/Sources/Resources/KadAgentTemplate.exe
           ls -lh ios/KADRemote/Sources/Resources/KadAgentTemplate.exe
 
       - name: Install XcodeGen
