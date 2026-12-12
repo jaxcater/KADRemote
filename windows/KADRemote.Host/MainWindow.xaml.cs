@@ -48,18 +48,9 @@ public partial class MainWindow : Window
 
     private void SetupTrayIcon()
     {
-        Icon? appIcon = null;
-        try
-        {
-            var exePath = Environment.ProcessPath;
-            if (!string.IsNullOrEmpty(exePath))
-                appIcon = System.Drawing.Icon.ExtractAssociatedIcon(exePath);
-        }
-        catch { }
-
         _trayIcon = new NotifyIcon
         {
-            Icon = appIcon ?? SystemIcons.Application,
+            Icon = SystemIcons.Application,
             Text = "KAD Remote (Đang chạy)",
             Visible = true
         };

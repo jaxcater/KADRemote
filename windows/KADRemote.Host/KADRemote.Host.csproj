@@ -10,7 +10,6 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <AssemblyName>Kad</AssemblyName>
     <RootNamespace>KADRemote.Host</RootNamespace>
-    <ApplicationIcon>Assets\kad.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.4.0</Version>
     <AssemblyVersion>1.4.0.0</AssemblyVersion>
@@ -47,10 +46,6 @@
 
   <ItemGroup>
     <PackageReference Include="QRCoder" Version="1.6.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Resource Include="Assets\kad.ico" />
   </ItemGroup>
 
 </Project>

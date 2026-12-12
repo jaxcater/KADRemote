@@ -6,7 +6,6 @@
         WindowStartupLocation="CenterScreen"
         Background="#0B1120"
         Foreground="#F8FAFC"
-        Icon="Assets/kad.ico"
         Closing="Window_Closing">
 
     <Grid Margin="20">
@@ -24,15 +23,6 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="42" Height="42" CornerRadius="10" Margin="0,0,14,0">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#0EA5E9" Offset="0"/>
-                                <GradientStop Color="#2563EB" Offset="1"/>
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock Text="K" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="KAD Remote" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC"/>
                         <TextBlock x:Name="SubtitleText" Text="PC Host • Sẵn sàng kết nối từ iPhone" FontSize="12.5" Foreground="#94A3B8"/>

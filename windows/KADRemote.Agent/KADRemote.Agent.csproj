@@ -7,7 +7,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Kad</AssemblyName>
     <RootNamespace>KADRemote.Agent</RootNamespace>
-    <ApplicationIcon>..\KADRemote.Host\Assets\kad.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.4.0</Version>
     <AssemblyVersion>1.4.0.0</AssemblyVersion>
