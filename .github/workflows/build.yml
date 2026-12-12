@@ -13,8 +13,19 @@ jobs:
   build-windows:
     name: Build Kad.exe & Headless Server Agent (Windows x64)
     runs-on: windows-latest
+    outputs:
+      app_version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Read App Version
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$proj = Get-Content windows/KADRemote.Agent/KADRemote.Agent.csproj
+          $ver = $proj.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if (-not $ver) { $ver = "1.4.0" }
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Setup .NET 9
         uses: actions/setup-dotnet@v4
@@ -157,11 +168,27 @@ jobs:
           name: Kad-iOS-Unsigned
           path: release-assets
 
+      - name: Determine Release Tag
+        id: rel
+        shell: bash
+        env:
+          APP_VER: ${{ needs.build-windows.outputs.app_version }}
+        run: |
+          VER="${APP_VER:-1.4.0}"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+            echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=v${VER}-b${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "name=KAD Remote v${VER} (Build #${GITHUB_RUN_NUMBER})" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload Release Assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
-          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'KAD Remote Latest Build' }}
+          tag_name: ${{ steps.rel.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ steps.rel.outputs.name }}
           prerelease: false
           make_latest: true
           generate_release_notes: true
