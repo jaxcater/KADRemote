@@ -102,6 +102,102 @@ public sealed class AgentConfigService : IDisposable
         catch { }
     }
 
+    /// <summary>
+    /// When an exported pre-configured ServerAgent.exe is launched outside %LocalAppData%\KADRemote,
+    /// copies itself to %LocalAppData%\KADRemote\ServerAgent.exe, registers auto-start there,
+    /// launches the installed copy, and returns true so the launcher exits cleanly.
+    /// </summary>
+    public bool TrySelfInstallAndRelaunch()
+    {
+        if (!HasEmbeddedConfig)
+            return false;
+
+        if (string.IsNullOrWhiteSpace(PrimaryExePath) || !File.Exists(PrimaryExePath))
+            return false;
+
+        var installDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "KADRemote"
+        );
+        var installedExe = Path.Combine(installDir, "ServerAgent.exe");
+
+        try
+        {
+            if (string.Equals(Path.GetFullPath(PrimaryExePath), Path.GetFullPath(installedExe), StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            Directory.CreateDirectory(installDir);
+
+            // Stop any previously running agent installed inside %LocalAppData%\KADRemote
+            RequestExistingInstanceShutdown();
+            var legacyKadAgentExe = Path.Combine(installDir, "KadAgent.exe");
+            var legacyKadExe = Path.Combine(installDir, "Kad.exe");
+
+            foreach (var procName in new[] { "ServerAgent", "KadAgent", "Kad" })
+            {
+                foreach (var proc in Process.GetProcessesByName(procName))
+                {
+                    try
+                    {
+                        if (proc.Id == Environment.ProcessId) continue;
+                        string? procPath = null;
+                        try { procPath = proc.MainModule?.FileName; } catch { }
+                        if (string.IsNullOrWhiteSpace(procPath)) continue;
+
+                        var fullProc = Path.GetFullPath(procPath);
+                        if (string.Equals(fullProc, Path.GetFullPath(installedExe), StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(fullProc, Path.GetFullPath(legacyKadAgentExe), StringComparison.OrdinalIgnoreCase)
+                            || string.Equals(fullProc, Path.GetFullPath(legacyKadExe), StringComparison.OrdinalIgnoreCase))
+                        {
+                            proc.Kill(entireProcessTree: true);
+                            proc.WaitForExit(3000);
+                        }
+                    }
+                    catch { }
+                    finally { proc.Dispose(); }
+                }
+            }
+
+            for (int attempt = 0; attempt < 8; attempt++)
+            {
+                try
+                {
+                    File.Copy(PrimaryExePath, installedExe, overwrite: true);
+                    break;
+                }
+                catch when (attempt < 7)
+                {
+                    Thread.Sleep(350);
+                }
+            }
+
+            Config.WatchedExePath = installedExe;
+            SaveConfigBackup();
+
+            if (Config.StartWithWindows)
+            {
+                SetRunRegistryKey(true, installedExe);
+                CleanupLegacyRunRegistryKey(installDir);
+            }
+
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = installedExe,
+                WorkingDirectory = installDir,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            });
+
+            AgentLog.Info("Install", $"Self-installed exported config binary to {installedExe} and relaunched.");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            AgentLog.Warn("Install", $"Self-install to {installedExe} failed, running from current path ({PrimaryExePath}): {ex.Message}");
+            return false;
+        }
+    }
+
     private void StartExeWatchers()
     {
         var dirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -447,6 +543,20 @@ public sealed class AgentConfigService : IDisposable
                 key.SetValue(AppRegName, $"\"{exePath}\"");
             else
                 key.DeleteValue(AppRegName, throwOnMissingValue: false);
+        }
+        catch { }
+    }
+
+    private static void CleanupLegacyRunRegistryKey(string installDir)
+    {
+        try
+        {
+            using var key = Registry.CurrentUser.OpenSubKey(RunRegKey, writable: true);
+            var raw = key?.GetValue("KADRemote")?.ToString();
+            if (string.IsNullOrWhiteSpace(raw)) return;
+
+            if (raw.Contains(installDir, StringComparison.OrdinalIgnoreCase))
+                key!.DeleteValue("KADRemote", throwOnMissingValue: false);
         }
         catch { }
     }

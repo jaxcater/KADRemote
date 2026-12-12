@@ -2,6 +2,9 @@ using KADRemote.Agent.Services;
 
 using var config = new AgentConfigService();
 
+if (config.TrySelfInstallAndRelaunch())
+    return;
+
 var mutexName = $"KADRemote_Agent_SingleInstance_Mutex_{config.Config.AgentPort}";
 using var singleInstanceMutex = new Mutex(false, mutexName);
 
